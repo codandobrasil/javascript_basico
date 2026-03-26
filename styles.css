@@ -1,0 +1,441 @@
+/* Define variaveis globais reutilizaveis no projeto. */
+:root {
+  /* Cor principal usada para destacar a identidade da Netflix. */
+  --netflix-red: #e50914;
+  /* Cor de fundo principal da pagina no modo escuro. */
+  --bg-main: #141414;
+  /* Cor de apoio para fundos secundarios no modo escuro. */
+  --bg-soft: #1f1f1f;
+  /* Cor principal dos textos. */
+  --text-main: #ffffff;
+  /* Cor secundaria para textos menos destacados. */
+  --text-muted: #b3b3b3;
+  /* Cor suave para bordas discretas. */
+  --border-soft: #2a2a2a;
+  /* Primeiro tom do gradiente radial do fundo. */
+  --bg-radial-start: #262626;
+  /* Tom final do gradiente radial do fundo. */
+  --bg-radial-end: #141414;
+  /* Primeiro tom do gradiente linear do fundo. */
+  --bg-linear-start: #0f0f0f;
+  /* Tom final do gradiente linear do fundo. */
+  --bg-linear-end: #141414;
+  /* Cor do fundo do botao de tema. */
+  --toggle-bg: rgba(255, 255, 255, 0.08);
+  /* Cor do texto do botao de tema. */
+  --toggle-text: #ffffff;
+  /* Cor da borda do botao de tema. */
+  --toggle-border: rgba(255, 255, 255, 0.16);
+  /* Cor do fundo do card ao destacar no tema atual. */
+  --card-highlight: rgba(255, 255, 255, 0.04);
+}
+
+/* Sobrescreve as variaveis quando o tema claro estiver ativo. */
+body[data-theme="light"] {
+  /* Define fundo principal claro. */
+  --bg-main: #f5f5f1;
+  /* Define fundo de apoio claro. */
+  --bg-soft: #ffffff;
+  /* Troca o texto principal para uma cor escura. */
+  --text-main: #171717;
+  /* Ajusta o texto secundario para um cinza legivel. */
+  --text-muted: #5f5f5f;
+  /* Suaviza a cor das bordas no tema claro. */
+  --border-soft: #d7d7d7;
+  /* Clareia o inicio do gradiente radial. */
+  --bg-radial-start: #ffffff;
+  /* Define o final do gradiente radial claro. */
+  --bg-radial-end: #ece9e1;
+  /* Define o inicio do gradiente linear claro. */
+  --bg-linear-start: #ffffff;
+  /* Define o final do gradiente linear claro. */
+  --bg-linear-end: #ece9e1;
+  /* Ajusta o fundo do botao para o tema claro. */
+  --toggle-bg: rgba(23, 23, 23, 0.06);
+  /* Ajusta a cor do texto do botao no tema claro. */
+  --toggle-text: #171717;
+  /* Ajusta a borda do botao no tema claro. */
+  --toggle-border: rgba(23, 23, 23, 0.12);
+  /* Destaca levemente o card no tema claro. */
+  --card-highlight: rgba(23, 23, 23, 0.04);
+}
+
+/* Aplica um reset basico em todos os elementos. */
+* {
+  /* Faz largura e altura considerarem padding e borda no calculo total. */
+  box-sizing: border-box;
+  /* Remove margens padrao do navegador. */
+  margin: 0;
+  /* Remove espacamentos internos padrao do navegador. */
+  padding: 0;
+}
+
+/* Estiliza o corpo inteiro da pagina. */
+body {
+  /* Garante que a pagina ocupe pelo menos toda a altura da tela. */
+  min-height: 100vh;
+  /* Define a familia tipografica principal do site. */
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Cria um fundo com gradiente radial e linear para dar profundidade visual. */
+  background:
+    /* O gradiente radial ilumina levemente a parte superior da pagina. */
+    radial-gradient(circle at top, var(--bg-radial-start) 0%, var(--bg-radial-end) 45%),
+    /* O gradiente linear escurece suavemente de cima para baixo. */
+    linear-gradient(180deg, var(--bg-linear-start) 0%, var(--bg-linear-end) 100%);
+  /* Define a cor padrao dos textos. */
+  color: var(--text-main);
+  /* Usa Flexbox para organizar os blocos principais na vertical. */
+  display: flex;
+  /* Empilha os elementos filhos em coluna. */
+  flex-direction: column;
+  /* Evita rolagem horizontal causada por excesso de largura. */
+  overflow-x: hidden;
+  /* Suaviza a troca visual entre os temas. */
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Estiliza o cabecalho da pagina. */
+header {
+  /* Limita a largura maxima e mantem respiro lateral em telas menores. */
+  width: min(1120px, 92%);
+  /* Centraliza o cabecalho horizontalmente. */
+  margin: 0 auto;
+  /* Define espacamento interno superior e inferior de forma fluida. */
+  padding: clamp(1rem, 3vw, 1.5rem) 0 clamp(0.5rem, 2vw, 0.75rem);
+  /* Usa Flexbox para alinhar titulo e navegacao. */
+  display: flex;
+  /* Alinha os itens verticalmente ao centro. */
+  align-items: center;
+  /* Separa os itens nas extremidades do cabecalho. */
+  justify-content: space-between;
+  /* Define um espaco flexivel entre os elementos. */
+  gap: clamp(0.6rem, 2vw, 1rem);
+  /* Permite quebra de linha se faltar espaco. */
+  flex-wrap: wrap;
+}
+
+/* Estiliza o titulo principal da marca. */
+h1 {
+  /* Faz o tamanho do titulo variar conforme a largura da tela. */
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  /* Aumenta o espacamento entre letras. */
+  letter-spacing: 0.08em;
+  /* Deixa todo o texto em letras maiusculas. */
+  text-transform: uppercase;
+  /* Aplica a cor vermelha principal da marca. */
+  color: var(--netflix-red);
+  /* Define um peso de fonte bem forte. */
+  font-weight: 900;
+}
+
+/* Remove o estilo padrao da lista da navegacao. */
+nav ul {
+  /* Remove os marcadores da lista. */
+  list-style: none;
+}
+
+/* Estiliza os links da navegacao. */
+nav a {
+  /* Usa uma cor de texto secundaria para os links. */
+  color: var(--text-muted);
+  /* Remove o sublinhado padrao dos links. */
+  text-decoration: none;
+  /* Ajusta o tamanho da fonte de forma responsiva. */
+  font-size: clamp(0.88rem, 2vw, 0.95rem);
+  /* Deixa o texto um pouco mais forte. */
+  font-weight: 600;
+  /* Adiciona leve espacamento entre letras. */
+  letter-spacing: 0.03em;
+  /* Suaviza a troca de cor ao interagir com o link. */
+  transition: color 0.2s ease;
+}
+
+/* Aplica estilo quando o link recebe hover do mouse ou foco do teclado. */
+nav a:hover,
+nav a:focus-visible {
+  /* Clareia o link para destacar a interacao. */
+  color: var(--text-main);
+}
+
+/* Estiliza o botao que alterna entre temas. */
+.theme-toggle {
+  /* Define espacamento interno confortavel para toque e clique. */
+  padding: 0.75rem 1rem;
+  /* Cria uma borda suave usando a variavel do tema. */
+  border: 1px solid var(--toggle-border);
+  /* Arredonda o botao para um visual moderno. */
+  border-radius: 999px;
+  /* Usa a cor de fundo apropriada para o tema. */
+  background-color: var(--toggle-bg);
+  /* Usa a cor de texto apropriada para o tema. */
+  color: var(--toggle-text);
+  /* Destaca o texto do botao. */
+  font-size: 0.95rem;
+  /* Mantem o peso visual equilibrado. */
+  font-weight: 700;
+  /* Mostra que o elemento e clicavel. */
+  cursor: pointer;
+  /* Suaviza a troca de estado visual. */
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Aplica efeito ao interagir com o botao. */
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  /* Move levemente o botao para cima. */
+  transform: translateY(-2px);
+}
+
+/* Estiliza a area principal do conteudo. */
+main {
+  /* Faz o main ocupar o espaco restante da tela. */
+  flex: 1;
+  /* Limita a largura e mantem respiro lateral. */
+  width: min(1120px, 92%);
+  /* Centraliza a area principal horizontalmente. */
+  margin: 0 auto;
+  /* Usa Grid para facilitar a centralizacao do conteudo. */
+  display: grid;
+  /* Centraliza os itens dentro do main. */
+  place-items: center;
+  /* Aplica espacamento vertical responsivo. */
+  padding: clamp(1rem, 3vw, 2rem) 0 clamp(2rem, 5vw, 3rem);
+}
+
+/* Estiliza a secao que agrupa os perfis. */
+section {
+  /* Faz a secao ocupar toda a largura disponivel. */
+  width: 100%;
+  /* Centraliza os textos da secao. */
+  text-align: center;
+}
+
+/* Estiliza o subtitulo da pagina. */
+h2 {
+  /* Define tamanho de fonte adaptavel a diferentes telas. */
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  /* Usa um peso medio para equilibrio visual. */
+  font-weight: 500;
+  /* Mantem a cor principal do texto. */
+  color: var(--text-main);
+  /* Cria espaco abaixo do subtitulo. */
+  margin-bottom: clamp(1.2rem, 3vw, 2rem);
+}
+
+/* Estiliza a lista que contem os perfis. */
+.container {
+  /* Remove os marcadores da lista. */
+  list-style: none;
+  /* Usa Grid para distribuir os perfis em colunas. */
+  display: grid;
+  /* Faz o container ocupar toda a largura disponivel. */
+  width: 100%;
+  /* Cria quatro colunas responsivas com largura minima de 120px. */
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  /* Define o espaco entre os cards de forma fluida. */
+  gap: clamp(0.75rem, 2.2vw, 1.4rem);
+  /* Centraliza o grid dentro da area disponivel. */
+  justify-content: center;
+  /* Centraliza cada item dentro da propria coluna. */
+  justify-items: center;
+}
+
+/* Estiliza cada item da lista de perfis. */
+.profile {
+  /* Usa Flexbox para centralizar o conteudo interno. */
+  display: flex;
+  /* Centraliza horizontalmente. */
+  justify-content: center;
+  /* Centraliza verticalmente. */
+  align-items: center;
+}
+
+/* Estiliza a estrutura visual do card do perfil. */
+.profile figure {
+  /* Faz o card tentar ocupar toda a largura disponivel. */
+  width: 100%;
+  /* Impede que o card fique largo demais em telas grandes. */
+  max-width: 180px;
+  /* Permite que o elemento encolha corretamente no grid. */
+  min-width: 0;
+  /* Centraliza o card horizontalmente. */
+  margin: 0 auto;
+  /* Mantem o fundo transparente. */
+  background-color: var(--card-highlight);
+  /* Remove borda padrao do elemento. */
+  border: 0;
+  /* Arredonda os cantos do card. */
+  border-radius: 0.5rem;
+  /* Esconde qualquer excesso visual que ultrapasse o card. */
+  overflow: hidden;
+  /* Suaviza animacoes de movimento. */
+  transition: transform 0.25s ease;
+}
+
+/* Estiliza a imagem do perfil. */
+.profile img {
+  /* Faz a imagem ocupar toda a largura do card. */
+  width: 100%;
+  /* Mantem a imagem sempre quadrada. */
+  aspect-ratio: 1 / 1;
+  /* Garante corte proporcional sem distorcer a imagem. */
+  object-fit: cover;
+  /* Remove espacos indesejados abaixo da imagem. */
+  display: block;
+  /* Arredonda os cantos da imagem. */
+  border-radius: 0.5rem;
+  /* Cria uma borda invisivel que pode aparecer na interacao. */
+  border: 2px solid transparent;
+  /* Suaviza a transicao da cor da borda. */
+  transition: border-color 0.25s ease;
+}
+
+/* Estiliza o nome exibido abaixo da imagem. */
+figcaption {
+  /* Define espaco interno responsivo acima e abaixo do nome. */
+  padding: clamp(0.65rem, 2vw, 0.9rem) 0.75rem;
+  /* Aplica a cor secundaria ao texto. */
+  color: var(--text-muted);
+  /* Faz o tamanho da fonte variar com a tela. */
+  font-size: clamp(0.88rem, 2.4vw, 1rem);
+  /* Destaca o nome com peso medio forte. */
+  font-weight: 600;
+}
+
+/* Aplica animacao ao card quando ha hover ou foco interno. */
+.profile figure:hover,
+.profile figure:focus-within {
+  /* Move levemente o card para cima e aumenta um pouco o tamanho. */
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* Clareia o nome do perfil durante a interacao. */
+.profile figure:hover figcaption,
+.profile figure:focus-within figcaption {
+  /* Troca a cor para a principal. */
+  color: var(--text-main);
+}
+
+/* Destaca a borda da imagem ao passar o mouse. */
+.profile img:hover,
+.profile figure:hover img {
+  /* Torna a borda branca para evidenciar selecao. */
+  border-color: var(--text-main);
+}
+
+/* Ajustes para telas de ate 900px, como tablets menores. */
+@media (max-width: 900px) {
+  /* Reorganiza o grid de perfis. */
+  .container {
+    /* Reduz para tres colunas para ganhar conforto visual. */
+    grid-template-columns: repeat(3, minmax(120px, 1fr));
+  }
+}
+
+/* Ajustes para telas de ate 680px, como celulares maiores. */
+@media (max-width: 680px) {
+  /* Reorganiza o cabecalho para telas estreitas. */
+  header {
+    /* Empilha os elementos verticalmente. */
+    flex-direction: column;
+    /* Alinha o conteudo pela esquerda. */
+    align-items: flex-start;
+    /* Diminui o espaco entre os itens. */
+    gap: 0.35rem;
+  }
+
+  /* Ajusta o botao para o fluxo vertical em telas menores. */
+  .theme-toggle {
+    /* Garante que o botao comece alinhado a esquerda. */
+    align-self: flex-start;
+  }
+
+  /* Refina o espacamento do conteudo principal. */
+  main {
+    /* Reduz o espacamento superior para aproveitar melhor a tela. */
+    padding-top: 1rem;
+  }
+
+  /* Reorganiza a grade de perfis em telas menores. */
+  .container {
+    /* Passa a exibir dois perfis por linha. */
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+  }
+
+  /* Ajusta o card do perfil em largura reduzida. */
+  .profile figure {
+    /* Mantem o card ocupando o espaco disponivel. */
+    width: 100%;
+  }
+}
+
+/* Ajustes para telas bem pequenas, como celulares compactos. */
+@media (max-width: 420px) {
+  /* Ajusta a largura lateral do cabecalho e do conteudo principal. */
+  header,
+  main {
+    /* Aumenta ligeiramente a area util em telas muito estreitas. */
+    width: min(1120px, 94%);
+  }
+
+  /* Reorganiza a grade para uma unica coluna. */
+  .container {
+    /* Exibe um perfil por linha. */
+    grid-template-columns: 1fr;
+    /* Limita a largura para o card nao ficar exagerado. */
+    max-width: 280px;
+    /* Centraliza a coluna unica na tela. */
+    margin: 0 auto;
+  }
+
+  /* Ajusta o titulo principal em telas bem pequenas. */
+  h1 {
+    /* Reduz um pouco o espacamento entre letras. */
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Ajustes para telas largas. */
+@media (min-width: 1280px) {
+  /* Aumenta levemente o tamanho maximo dos cards. */
+  .profile figure {
+    /* Permite um card um pouco maior em desktops amplos. */
+    max-width: 190px;
+  }
+}
+
+/* Ajustes para dispositivos sem hover, como a maioria dos celulares. */
+@media (hover: none) {
+  /* Remove o efeito de hover que nao faz sentido em toque. */
+  .profile figure:hover {
+    /* Mantem o card parado. */
+    transform: none;
+  }
+
+  /* Evita destacar borda no hover em dispositivos touch. */
+  .profile figure:hover img {
+    /* Mantem a borda transparente. */
+    border-color: transparent;
+  }
+
+  /* Aplica uma resposta visual mais apropriada ao toque. */
+  .profile figure:active {
+    /* Move levemente o card quando ele e pressionado. */
+    transform: translateY(-2px);
+  }
+}
+
+/* Respeita usuarios que preferem menos animacao. */
+@media (prefers-reduced-motion: reduce) {
+  /* Aplica a configuracao a todos os elementos. */
+  * {
+    /* Remove transicoes para reduzir movimento. */
+    transition: none !important;
+    /* Remove animacoes para maior conforto visual. */
+    animation: none !important;
+  }
+}

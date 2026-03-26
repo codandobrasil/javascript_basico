@@ -1,0 +1,57 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfis Netflix</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Nevesflix</h1>
+
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Alternar entre modo escuro e modo claro"
+        aria-pressed="false"
+      >
+        Modo claro
+      </button>
+    </header>
+
+    <main>
+      <section aria-labelledby="titulo-perfis">
+        <h2 id="titulo-perfis">Quem está assistindo?</h2>
+        <ul class="container">
+          <li class="profile">
+            <figure>
+              <img src="/assets/perfil-1.jpg" alt="Foto do perfil 1" />
+              <figcaption>Marcelo Neves</figcaption>
+            </figure>
+          </li>
+          <li class="profile">
+            <figure>
+              <img src="/assets/perfil-2.jpg" alt="Foto do perfil 2" />
+              <figcaption>Gabriela Neves</figcaption>
+            </figure>
+          </li>
+          <li class="profile">
+            <figure>
+              <img src="/assets/perfil-3.png" alt="Foto do perfil 2" />
+              <figcaption>André Schumacher</figcaption>
+            </figure>
+          </li>
+          <li class="profile">
+            <figure>
+              <img src="/assets/perfil-4.png" alt="Foto do perfil 2" />
+              <figcaption>Daniela Schumacher</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script src="/script.js"></script>
+  </body>
+</html>
